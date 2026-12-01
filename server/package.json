@@ -1,0 +1,17 @@
+{
+  "name": "darija-translator-server",
+  "version": "1.0.0",
+  "description": "RESTful web service (Node.js/Express) translating text to Moroccan Arabic (Darija) via an LLM",
+  "type": "module",
+  "main": "src/server.js",
+  "engines": { "node": ">=20.6" },
+  "scripts": {
+    "start": "node --env-file=.env src/server.js",
+    "dev": "node --watch --env-file=.env src/server.js",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.0"
+  }
+}

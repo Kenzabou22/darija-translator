@@ -1,0 +1,37 @@
+@startuml
+title Class Diagram - Darija Translator (Node.js)
+class App <<express>> {
+  +createApp(llm, users): Express
+}
+class TranslatorResource {
+  -llm: LlmClient
+  +translate(text, source, script): Promise<Result>
+  +router(): Router
+}
+class HttpError {
+  +status: number
+}
+class BasicAuth <<middleware>> {
+  +basicAuth(users, realm)
+  +parseUsers(raw)
+}
+interface LlmClient {
+  +complete(system, prompt): Promise<string>
+}
+class GeminiClient {
+  -apiKey
+  -model
+  +complete(system, prompt)
+}
+class OllamaClient {
+  -url
+  -model
+  +complete(system, prompt)
+}
+App --> BasicAuth : secures /api/translate
+App --> TranslatorResource : mounts
+TranslatorResource --> LlmClient
+TranslatorResource ..> HttpError : throws
+LlmClient <|.. GeminiClient
+LlmClient <|.. OllamaClient
+@enduml

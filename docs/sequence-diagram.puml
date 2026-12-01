@@ -1,0 +1,25 @@
+@startuml
+title Sequence - Translate selected text
+actor User
+participant "Web page" as P
+participant "Background SW" as BG
+participant "Side panel" as SP
+participant "Express API" as API
+participant "BasicAuth" as A
+participant TranslatorResource as TR
+participant "LLM (Gemini/Ollama)" as LLM
+User -> P : select text, right-click
+User -> BG : "Traduire en Darija"
+BG -> SP : sidePanel.open() + storage.session(pendingText)
+SP -> API : POST /api/translate (Authorization: Basic)
+API -> A : verify credentials
+alt invalid
+  A --> SP : 401
+else valid
+  A -> TR : translate(text)
+  TR -> LLM : complete(system, prompt)
+  LLM --> TR : Darija text
+  TR --> SP : 200 {translation}
+  SP -> User : display + optional read aloud (TTS)
+end
+@enduml

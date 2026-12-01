@@ -1,0 +1,30 @@
+@startuml
+title Deployment Diagram
+node "Browser (Chrome)" as B {
+  artifact "Chrome Extension MV3\n(side panel)" as EXT
+}
+node "Mobile Device" as M {
+  artifact "React Native app" as RN
+}
+node "Client machine" as C {
+  artifact "PHP client (php -S)" as PHP
+  artifact "Python client" as PY
+}
+node "Application Server" as S {
+  node "Node.js 20+" {
+    artifact "Express REST API\nTranslatorResource" as API
+  }
+  node "Ollama (optional)" as OL {
+    artifact "Local LLM (qwen2.5:3b)" as LOC
+  }
+}
+cloud "Google AI" as G {
+  artifact "Gemini API" as GEM
+}
+EXT --> API : HTTPS + Basic Auth
+RN --> API : HTTPS + Basic Auth
+PHP --> API : HTTP + Basic Auth
+PY --> API : HTTP + Basic Auth
+API --> GEM : HTTPS (API key)
+API ..> LOC : HTTP localhost:11434
+@enduml

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Darija Translator</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 12px; }
+    textarea { width: 100%; box-sizing: border-box; min-height: 90px; font-size: 14px; }
+    #output { direction: rtl; text-align: right; font-size: 18px; min-height: 90px; background: #f4f6f8;
+              padding: 8px; border-radius: 6px; white-space: pre-wrap; }
+    .row { display: flex; gap: 6px; margin: 8px 0; flex-wrap: wrap; }
+    button, select { padding: 6px 10px; cursor: pointer; }
+    #status { color: #666; font-size: 12px; min-height: 16px; }
+    #status.err { color: #b00020; }
+    details input { width: 100%; box-sizing: border-box; margin: 3px 0; }
+  </style>
+</head>
+<body>
+  <h3>🇲🇦 Traduction vers la Darija</h3>
+  <textarea id="input" placeholder="Sélectionnez du texte sur la page, ou tapez ici…"></textarea>
+  <div class="row">
+    <select id="lang">
+      <option value="en-US">English</option>
+      <option value="fr-FR">Français</option>
+      <option value="ar-SA">العربية</option>
+    </select>
+    <select id="script">
+      <option value="arabic">Écriture arabe</option>
+      <option value="latin">Latin (Arabizi)</option>
+    </select>
+    <button id="translate">Traduire</button>
+    <button id="mic" title="Traduction vocale (voice-to-voice)">🎤</button>
+    <button id="speak" title="Lire à voix haute">🔊</button>
+    <button id="copy" title="Copier">📋</button>
+  </div>
+  <div id="status"></div>
+  <div id="output"></div>
+
+  <details>
+    <summary>Paramètres du serveur</summary>
+    <input id="url" placeholder="URL (http://localhost:8080)" />
+    <input id="user" placeholder="Utilisateur" />
+    <input id="pass" type="password" placeholder="Mot de passe" />
+    <button id="save">Enregistrer</button>
+  </details>
+  <script src="sidepanel.js"></script>
+</body>
+</html>
